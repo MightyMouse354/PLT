@@ -1,118 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-NZ">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pilot Life Course Support</title>
+  <title>Pilot Life Student Helpdesk</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 5px;
+      padding: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
       background: transparent;
-      font-family: Avenir, Arial, sans-serif;
     }
-
-    .support-card {
+    .helpdesk {
       max-width: 420px;
       margin: 0 auto;
-      padding: 16px;
-      background: #0b1d24;
-      color: #ffffff;
-      border-radius: 16px;
+      padding: 22px 15px 16px;
+      overflow-wrap: break-word;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(174deg, rgba(11,27,36,.76), rgba(11,27,36,.85) 55%, #0b1b24 96%),
+        #0b1b24 url("contact-hero-small.webp") 65% center / cover no-repeat;
     }
-
-    .label {
-      margin: 0 0 10px;
-      color: #ffc400;
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 1.4;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
     h1 {
-      margin: 0 0 10px;
-      font-size: 21px;
-      line-height: 1.2;
-      letter-spacing: -0.4px;
+      margin: 0;
+      font-size: clamp(23px, 10.5vw, 31px);
+      line-height: 1.06;
+      font-weight: 650;
+      letter-spacing: -.045em;
     }
-
-    .description {
-      margin: 0 0 16px;
-      color: #d5e5e6;
+    h1 span { display: block; color: #ffc400; }
+    p {
+      margin: 12px 0;
+      color: #d4e2df;
+      font-size: 14px;
+      line-height: 1.42;
+    }
+    ul {
+      display: grid;
+      gap: 4px;
+      padding: 0;
+      margin: 0 0 15px;
+      list-style: none;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.35;
     }
-
-    .button {
+    li { display: flex; gap: 7px; align-items: baseline; }
+    li span { color: #ffc400; font-weight: 750; }
+    .action {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
+      justify-content: space-between;
+      gap: 5px;
       min-height: 44px;
-      padding: 11px 8px;
-      border-radius: 10px;
-      background: #ffc400;
-      color: #0b1d24;
+      padding: 10px 11px;
+      border-radius: 7px;
+      background: #f6c002;
+      color: #0b1b24;
       text-decoration: none;
       font-size: 14px;
-      font-weight: 800;
-      line-height: 1.2;
-      white-space: nowrap;
+      line-height: 1.25;
+      font-weight: 700;
     }
-
-    .button:hover {
-      background: #ffda4d;
+    .arrow {
+      flex: none;
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      line-height: 1;
     }
-
-    .button:focus-visible {
-      outline: 3px solid #ffffff;
-      outline-offset: 3px;
+    .action:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+    @media (hover: hover) {
+      .action:hover { box-shadow: 0 5px 12px rgb(11 27 36 / 16%); }
+      .action:hover .arrow { background: rgb(11 27 36 / 12%); }
     }
-
-    @media (max-width: 230px) {
-      .support-card {
-        padding: 12px;
-      }
-
-      h1 {
-        font-size: 19px;
-      }
-
-      .button {
-        font-size: 13px;
-      }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .action, .arrow { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+      .action:hover { transform: translateY(-2px); }
+      .action:hover .arrow { transform: translateX(3px); }
     }
   </style>
 </head>
 <body>
-  <section class="support-card" aria-labelledby="support-title">
-    <p class="label">New · Course Support</p>
-
-    <h1 id="support-title">Support, made simpler.</h1>
-
-    <p class="description">
-      Need a hand? Contact our team and upload photos or
-      screenshots of your workings—all through our new
-      support form.
-    </p>
-
-    <a
-      class="button"
-      href="https://pilotlifeoperations.com/course-support/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Course Support (opens in a new tab)"
-    >
-      <span>Course Support</span>
-      <span aria-hidden="true">&rarr;</span>
+  <main class="helpdesk">
+    <h1>Pilot Life <span>Student Helpdesk</span></h1>
+    <p>Stuck on a theory question? Show us how you worked it out.</p>
+    <ul>
+      <li><span aria-hidden="true">✓</span>Course questions</li>
+      <li><span aria-hidden="true">✓</span>Account help</li>
+      <li><span aria-hidden="true">✓</span>Study support</li>
+    </ul>
+    <a class="action" href="https://pilotlife.co.nz/support/" target="_blank" rel="noopener noreferrer" aria-label="Open Helpdesk (opens in a new tab)">
+      Open Helpdesk <span class="arrow" aria-hidden="true">→</span>
     </a>
-  </section>
+  </main>
 </body>
 </html>
